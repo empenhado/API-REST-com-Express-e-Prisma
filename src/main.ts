@@ -1,15 +1,9 @@
-import express, {Request,Response} from "express"
-import { prisma } from "./lib/prisma"
+import express from "express"
+import {routes} from "./routes"
 
 const app = express()
-
-
-
-app.get('/',async (request:Request, response:Response)=>{
-    const User = await prisma.user.findMany()
-    return response.json(User)
-})
-
+app.use(express.json())
+app.use(routes)
 
 
 
